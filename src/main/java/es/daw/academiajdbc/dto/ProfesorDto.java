@@ -1,9 +1,6 @@
 package es.daw.academiajdbc.dto;
 
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -22,7 +19,8 @@ public class ProfesorDto {
     @Size(max = 100, message = "{profesor.nombre.tamanio}")
     private String nombre;
 
-    @NotBlank(message = "{profesor.incorporacion.obligatorio}")
+
+    @NotNull(message = "{profesor.incorporacion.obligatorio}")
     @Min(value = 2000, message = "Debe estar entre 2000 y 2026")
     @Max(value = 2026, message = "Debe estar entre 2000 y 2026")
     private Integer incorporacion;
