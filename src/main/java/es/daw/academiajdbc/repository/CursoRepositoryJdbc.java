@@ -23,7 +23,7 @@ public class CursoRepositoryJdbc implements CursoRepository {
      */
     private static final String SELECT_BASE = """
             SELECT c.id, c.codigo, c.nombre, c.fecha_inicio, c.plazas,
-                   p.id AS p_id, p.nombre AS p_nombre, p_incoporacion AS p_incoporacion
+                   p.id AS p_id, p.nombre AS p_nombre, p.incoporacion AS p_incoporacion
             FROM curso c
             JOIN profesor p ON c.profesor_id = p.id
             """;
