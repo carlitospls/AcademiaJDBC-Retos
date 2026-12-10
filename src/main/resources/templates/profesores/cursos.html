@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Cursos del profesor')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container">
+    <h2 class="titulo-seccion mb-3">Cursos de Profesor</h2>
+
+    <div class="alert alert-info">Este profesor no tiene cursos</div>
+
+    <table class="table table-bordered table-hover bg-white align-middle">
+        <thead class="table-dark">
+        <tr>
+            <th>Código</th>
+            <th>Nombre</th>
+            <th>Inicio</th>
+            <th>Plazas</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>000000</td>
+            <td>Curso</td>
+            <td>01/01/2000</td>
+            <td>0</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a href="/profesores" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Volver a profesores
+    </a>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
