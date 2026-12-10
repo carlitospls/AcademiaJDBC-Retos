@@ -1,6 +1,8 @@
 package es.daw.academiajdbc.service;
 
+import es.daw.academiajdbc.exception.ProfesorDuplicadoException;
 import es.daw.academiajdbc.exception.RecursoNoEncontradoException;
+import es.daw.academiajdbc.model.Curso;
 import es.daw.academiajdbc.model.Profesor;
 import es.daw.academiajdbc.repository.ProfesorRepository;
 import es.daw.academiajdbc.repository.CursoRepository;
@@ -29,6 +31,7 @@ public class ProfesorService {
 
     public Profesor crear(Profesor profesor) {
         profesor.setNombre(profesor.getNombre().trim());
+        prepararParaGuardarProfesores(profesor);
         profesorRepository.save(profesor);
         return profesor;
     }
@@ -36,8 +39,19 @@ public class ProfesorService {
     public Profesor actualizar(Profesor profesor) {
         buscarPorId(profesor.getId());
         profesor.setNombre(profesor.getNombre().trim());
+        prepararParaGuardarProfesores(profesor);
         profesorRepository.update(profesor);
         return profesor;
+    }
+    private void prepararParaGuardarProfesores(Profesor profesor) {
+
+        String nombreProfesor = profesor.getNombre();
+        List<Profesor> ProfesoresExistentes = profesorRepository.findAll();
+
+        if(ProfesoresExistentes.contains(profesor)) {
+            throw new ProfesorDuplicadoException(nombreProfesor);
+        }
+
     }
 
     /**
